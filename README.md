@@ -6,6 +6,8 @@ Table of Contents
 
  - [Overview](#overview)
  - [Build](#build)
+ - [Configuration](#configuration)
+ - [Running](#running)
  - [Documentation](#documentation)
  - [Roadmap](#roadmap)
 
@@ -16,6 +18,12 @@ Overview
 Build
 ========
 
+Configuration
+========
+Reference [Configuration](docs/configuration.md) to setup applications configuration. Samples provided. 
+
+Running
+========
 
 Documentation
 ========
