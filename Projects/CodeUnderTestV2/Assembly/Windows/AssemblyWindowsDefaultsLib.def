@@ -1,0 +1,6 @@
+LIBRARY AssemblyWindowsDefaultsLib
+EXPORTS
+    DummyFunctionNoArgVoidRet
+    DummyFunctionSingleArgIntRet
+    DummyFunctionMixedArgsVoidRet
+    DummyFunctionMixedArgsVoidRetCaller

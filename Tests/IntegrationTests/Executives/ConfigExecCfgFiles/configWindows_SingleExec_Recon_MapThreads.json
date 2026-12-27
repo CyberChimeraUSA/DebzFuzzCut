@@ -1,0 +1,33 @@
+{
+  "executives": [
+    {
+      "executive": {
+        "executableCliArgs": "--keep_alive=true --test=WindowsTest_ImportedHelloworld",
+        "executablePath": "..\\..\\..\\..\\Projects\\CodeUnderTestV2\\out\\build\\windows-debug\\Source\\TestCode.exe",
+        "executiveName": "ConfigWindows_SingleExec_Recon_MapThreads",
+        "managers": [
+          {
+            "profile": {
+              "threadValues": {
+                "startLocation": "SayHelloWorldExternal",
+                "stepsToTake": "-1",
+                "takeRegSnapshot": "true",
+                "threadsToProcess": "ALL"
+              },
+              "timespan": -1,
+              "type": "RECON_MAP_THREADS"
+            }
+          }
+        ],
+        "startOptions": {
+          "clearDbgFlag": true,
+          "startParamaters": "DEBUG",
+          "storePeb": true
+        }
+      }
+    }
+  ],
+  "operations": {
+    "type": "RECON"
+  }
+}

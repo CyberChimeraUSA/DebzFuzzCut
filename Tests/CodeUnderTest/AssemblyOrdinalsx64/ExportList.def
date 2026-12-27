@@ -1,0 +1,6 @@
+LIBRARY AssemblyOrdinalsx64
+EXPORTS
+    DummyFunctionNoArgVoidRet @123
+    DummyFunctionSingleArgIntRet @456
+    DummyFunctionMixedArgsVoidRet @1111
+    DummyFunctionMixedArgsVoidRetCaller @2222

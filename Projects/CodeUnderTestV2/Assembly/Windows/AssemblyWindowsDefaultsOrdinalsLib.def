@@ -1,0 +1,6 @@
+LIBRARY AssemblyWindowsDefaultsOrdinalsLib
+EXPORTS
+    DummyFunctionNoArgVoidRetViaOrdinal @123
+    DummyFunctionSingleArgIntRetViaOrdinal @456
+    DummyFunctionMixedArgsVoidRetViaOrdinal @1111
+    DummyFunctionMixedArgsVoidRetViaOrdinalCaller @2222

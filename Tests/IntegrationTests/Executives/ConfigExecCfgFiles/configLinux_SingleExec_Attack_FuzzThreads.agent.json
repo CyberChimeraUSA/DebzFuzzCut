@@ -1,0 +1,28 @@
+{
+  "executives": [
+    {
+      "executive": {
+        "executableCliArgs": "--keep_alive=true --test=LinuxTest_Helloworld",
+        "executablePath": "../../../../Projects/CodeUnderTestV2/out/build/wsl-debug/Source/TestCode",
+        "executiveName": "ConfigLinux_SingleExec_Attack_FuzzThreads",
+        "managers": [
+          {
+            "profile": {
+              "threadValues": {
+                "startLocation": "INIT",
+                "stepsToTake": "-1",
+                "takeRegSnapshot": "true",
+                "threadsToFuzz": "1,2,3"
+              },
+              "timespan": -1,
+              "type": "ATTACK_FUZZ_RANDOM_REGISTERS"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "operations": {
+    "type": "ATTACK"
+  }
+}

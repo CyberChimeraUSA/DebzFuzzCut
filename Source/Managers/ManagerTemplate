@@ -1,0 +1,122 @@
+
+#include "../../Headers/Managers/MapThreadsManager.h"
+#include "../../Headers/Common/Helpers/TimeHelper.h"
+#include "../../Headers/Common/Helpers/RandomValueHelper.h"
+#include "../../Headers/DataStore/MessageDataQueueRegistry.h"
+#include "../../Headers/DataStore/ExecutiveRegistry.h"
+
+#include <format>
+
+
+//-------------------------------------------
+/// <summary>
+/// Constructor
+///		- Stores/Reports start time
+///		- Allocates/Registers a message queue
+/// </summary>
+//-------------------------------------------
+MapThreadsManager::MapThreadsManager(std::function<void(std::string)> shutdown)
+	:m_callbackShutdown(std::move(shutdown)),
+	m_syncPoint(2)
+{
+	m_u32MgrId = RandomValueHelper::GetRandom32bitNumber();
+	m_strTimeCreated = TimeHelper::GetCurrentTimestamp();
+	m_spLogger = spdlog::get("EngineLog");
+	if (!m_spLogger)
+		throw std::runtime_error("Logger not configured");
+
+	m_spMessageQueue = std::make_shared<MessageQueue<std::unique_ptr<MessageData>>>(ConstMaxErrorQueueSize);
+	MessageDataQueueRegistry::RegisterQueue(m_strMgrType, m_u32MgrId, m_spMessageQueue);
+
+	m_spLogger->info(std::format("{} was created at {} | MgrId {}", m_strMgrType, m_strTimeCreated, m_u32MgrId));
+	ExecutiveRegistry::ExecsCreated.AddValue(m_u32MgrId, m_strMgrType);
+}
+
+//-------------------------------------------
+/// <summary>
+/// Destructor
+///		- Stops manager thread (if needed)
+///		- Unregisters queue
+///		- Reports exit time
+/// </summary>
+//-------------------------------------------
+MapThreadsManager::~MapThreadsManager()
+{
+	Stop();
+	auto isUnregistered = MessageDataQueueRegistry::UnregisterQueue(m_strMgrType, m_u32MgrId);
+	m_spMessageQueue.reset();
+
+	m_spLogger->info(std::format("{} was destroyed at {} | MgrId {}", m_strMgrType, TimeHelper::GetCurrentTimestamp(), m_u32MgrId));
+	m_spLogger.reset();
+	ExecutiveRegistry::ExecsCreated.EraseValue(m_u32MgrId, m_strMgrType);
+}
+
+std::string MapThreadsManager::GetCreatedTime()
+{
+	return m_strTimeCreated;
+}
+
+//-------------------------------------------
+/// <summary>
+/// Process message data
+/// </summary>
+/// <param name="data"></param>
+//-------------------------------------------
+void MapThreadsManager::ProcessMessageData(std::unique_ptr<MessageData> data)
+{
+	data.reset();
+}
+
+//-------------------------------------------
+/// <summary>
+/// Local manager
+/// </summary>
+/// <param name="st"></param>
+//-------------------------------------------
+void MapThreadsManager::LocalManager(std::stop_token st)
+{
+	m_syncPoint.arrive_and_wait();
+
+	while (!st.stop_requested())
+	{
+		auto opt = m_spMessageQueue->Pop();
+		if (opt.has_value())
+		{
+			std::unique_ptr<MessageData, std::default_delete<MessageData>> ptr = std::move(*opt);
+			ProcessMessageData(std::move(ptr));
+		}
+	}
+}
+
+//-------------------------------------------
+/// <summary>
+/// Start MapThreads manager
+/// </summary>
+//-------------------------------------------
+void MapThreadsManager::Start()
+{
+	m_spLogger->info(std::format("{} was started at {} | MgrId {}", m_strMgrType, TimeHelper::GetCurrentTimestamp(), m_u32MgrId));
+
+	this->m_jtMapThreadsManagerThread = std::jthread([&](std::stop_token st) { LocalManager(st); });
+
+	m_syncPoint.arrive_and_wait();
+	ExecutiveRegistry::ExecsRunning.AddValue(m_u32MgrId, m_strMgrType);
+}
+
+//-------------------------------------------
+/// <summary>
+/// Stop error MapThreads manager
+/// </summary>
+//-------------------------------------------
+void MapThreadsManager::Stop()
+{
+	if (this->m_jtMapThreadsManagerThread.joinable())
+	{
+		m_spLogger->info(std::format("{} triggered stop at {} | MgrId {}", m_strMgrType, TimeHelper::GetCurrentTimestamp(), m_u32MgrId));
+		this->m_jtMapThreadsManagerThread.request_stop();
+		this->m_spMessageQueue->Shutdown();
+		this->m_jtMapThreadsManagerThread.join();
+		m_spLogger->info(std::format("{} was stopped at {} | MgrId {}", m_strMgrType, TimeHelper::GetCurrentTimestamp(), m_u32MgrId));
+		ExecutiveRegistry::ExecsRunning.EraseValue(m_u32MgrId, m_strMgrType);
+	}
+}

@@ -1,0 +1,58 @@
+#ifndef EXEC_TEMPLATE
+#define EXEC_TEMPLATE
+
+#include "../Interfaces/IExecutive.h"
+#include "../Common/Data/ConstantsData.h"
+#include "../Common/Data/MessageData.h"
+#include "../Common/MessageQueues/MessageQueue.h"
+
+#include "spdlog/spdlog.h"
+#include "spdlog/sinks/rotating_file_sink.h"
+
+#include <thread>
+#include <functional>
+#include <barrier>
+
+class ExecutiveTemplate : public IExecutive
+{
+private:
+	//---------------------------------
+	// Private Data Structures
+	//---------------------------------
+
+	//Constants
+	const uint32_t m_u32ExecId = ConstRootExecId;
+	const std::string m_strExecType = "ExecutiveTemplate";
+
+	//Standard types
+	std::barrier<> m_syncPoint;
+	std::function<void(std::string)> m_callbackShutdown;
+	std::jthread m_jtExecutiveTemplateThread;
+	std::shared_ptr<MessageQueue<std::unique_ptr<MessageData>>> m_spMessageQueue;
+	std::shared_ptr<spdlog::logger> m_spLogger;
+	std::string m_strTimeCreated;
+
+	//---------------------------------
+	// Private Functions
+	//---------------------------------
+	void ProcessMessageData(std::unique_ptr<MessageData> data);
+
+public:
+	//---------------------------------
+	// Public Functions
+	//---------------------------------
+
+	//Constructors/Destructors
+	explicit ExecutiveTemplate(std::function<void(std::string)> shutdown);
+	virtual ~ExecutiveTemplate();
+
+	//Virtual overrides
+	virtual std::string GetCreatedTime() override;
+
+	//Core
+	void ExecutiveTemplateManager(std::stop_token st);
+	void Start();
+	void Stop();
+};
+
+#endif

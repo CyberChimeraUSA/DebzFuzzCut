@@ -1,0 +1,49 @@
+{
+  "executives": [
+    {
+      "executive": {
+        "executableCliArgs": "--keep_alive=true --test=LinuxTest_Helloworld",
+        "executablePath": "../../../../../CodeUnderTestV2/out/build/wsl-debug/Source/TestCode",
+        "executiveName": "ConfigLinux_MultiExec_InvalidMixedExecTypes_Attack_FuzzThreads",
+        "managers": [
+          {
+            "profile": {
+              "threadValues": {
+                "startLocation": "INIT",
+                "stepsToTake": "-1",
+                "takeRegSnapshot": "true",
+                "threadsToFuzz": "1,2,3"
+              },
+              "timespan": -1,
+              "type": "ATTACK_FUZZ_RANDOM_REGISTERS"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "executive": {
+        "executableCliArgs": "--keep_alive=true --test=LinuxTest_Helloworld",
+        "executablePath": "../../../../../CodeUnderTestV2/out/build/wsl-debug/Source/TestCode",
+        "executiveName": "ConfigLinux_MultiExec_InvalidMixedExecTypes_Recon_MapThreads",
+        "managers": [
+          {
+            "profile": {
+              "threadValues": {
+                "startLocation": "INIT",
+                "stepsToTake": "-1",
+                "takeRegSnapshot": "true",
+                "threadsToDisasm": "ALL"
+              },
+              "timespan": -1,
+              "type": "RECON_MAP_THREADS"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "operations": {
+    "type": "ATTACK"
+  }
+}

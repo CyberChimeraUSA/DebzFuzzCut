@@ -1,0 +1,59 @@
+#ifndef MGR_MAP_THREADS
+#define MGR_MAP_THREADS
+
+#include "../Interfaces/IManager.h"
+#include "../Common/Data/ConstantsData.h"
+#include "../Common/Data/MessageData.h"
+#include "../Common/MessageQueues/MessageQueue.h"
+
+#include "spdlog/spdlog.h"
+#include "spdlog/sinks/rotating_file_sink.h"
+
+#include <thread>
+#include <functional>
+#include <barrier>
+#include <variant>
+#include <future>
+
+class MapThreadsManager : public IManager
+{
+private:
+	//---------------------------------
+	// Private Data Structures
+	//---------------------------------
+
+	//Constants
+	const std::string m_strMgrType = "MapThreadsManager";
+
+	//Basic types
+	uint32_t m_u32MgrId = 0xFFFFFFFF;
+
+	//Standard types
+	std::barrier<> m_syncPoint;
+	std::function<void(std::string)> m_callbackShutdown;
+	std::jthread m_jtMapThreadsManagerThread;
+	std::shared_ptr<spdlog::logger> m_spLogger;
+	std::shared_ptr<MessageQueue<std::unique_ptr<MessageData>>> m_spMessageQueue;
+	std::string m_strTimeCreated;
+
+	//---------------------------------
+	// Private Functions
+	//---------------------------------
+	void ProcessMessageData(std::unique_ptr<MessageData> data);
+	void LocalManager(std::stop_token st);
+
+public:
+	//---------------------------------
+	// Public Functions
+	//---------------------------------
+	explicit MapThreadsManager(std::function<void(std::string)> shutdown);
+	virtual ~MapThreadsManager();
+
+	//Virtual overrides
+	virtual std::string GetCreatedTime() override;
+	virtual void Start() override;
+	virtual void Stop() override;
+
+};
+
+#endif

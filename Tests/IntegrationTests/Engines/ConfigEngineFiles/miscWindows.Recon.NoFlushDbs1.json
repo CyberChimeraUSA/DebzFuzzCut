@@ -1,0 +1,15 @@
+{
+    "database": {
+        "dropOnRestart": false,
+        "databasePath": "EngineDatabase.db",
+        "runId": 66666666
+    },
+  "logs": {
+    "clearOldLogs": false,
+    "flushRate": 1,
+    "logDirectory": "./logs/WindowsMiscTests",
+    "logLevel": "debug",
+    "maxFiles": 3,
+    "maxFileSizeMB": 5
+  }
+}

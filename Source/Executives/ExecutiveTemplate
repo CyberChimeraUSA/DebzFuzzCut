@@ -1,0 +1,125 @@
+#include "../../Headers/Executives/ExecutiveTemplate.h"
+#include "../../Headers/Common/Helpers/TimeHelper.h"
+#include "../../Headers/DataStore/MessageDataQueueRegistry.h"
+#include "../../Headers/DataStore/ExecutiveRegistry.h"
+
+#include <format>
+
+
+//-------------------------------------------
+/// <summary>
+/// Constructor
+///		- Stores/Reports start time
+///		- Allocates/Registers a message queue
+/// </summary>
+//-------------------------------------------
+ExecutiveTemplate::ExecutiveTemplate(std::function<void(std::string)> shutdown)
+	:m_callbackShutdown(std::move(shutdown)),
+	m_syncPoint(2)
+{
+	m_strTimeCreated = TimeHelper::GetCurrentTimestamp();
+	m_spLogger = spdlog::get("EngineLog");
+	if (!m_spLogger)
+		throw std::runtime_error("Logger not configured");
+
+	m_spMessageQueue = std::make_shared<MessageQueue<std::unique_ptr<MessageData>>>(ConstMaxErrorQueueSize);
+	MessageDataQueueRegistry::RegisterQueue(m_strExecType,m_u32ExecId, m_spMessageQueue);
+
+	m_spLogger->info(std::format("{} was created at {} | ExecId {}", m_strExecType, m_strTimeCreated, m_u32ExecId));
+	ExecutiveRegistry::ExecsCreated.AddValue(m_u32ExecId, m_strExecType);
+}
+
+//-------------------------------------------
+/// <summary>
+/// Destructor
+///		- Stops manager thread (if needed)
+///		- Unregisters queue
+///		- Reports exit time
+/// </summary>
+//-------------------------------------------
+ExecutiveTemplate::~ExecutiveTemplate()
+{
+	Stop();
+	auto isUnregistered = MessageDataQueueRegistry::UnregisterQueue(m_strExecType, m_u32ExecId);
+	m_spMessageQueue.reset();
+
+	m_spLogger->info(std::format("{} was destroyed at {} | ExecId {}", m_strExecType, TimeHelper::GetCurrentTimestamp(), m_u32ExecId));
+	m_spLogger.reset();
+	ExecutiveRegistry::ExecsCreated.EraseValue(m_u32ExecId, m_strExecType);
+}
+
+//-------------------------------------------
+/// <summary>
+/// Error handler
+/// </summary>
+/// <param name="st"></param>
+//-------------------------------------------
+void ExecutiveTemplate::ExecutiveTemplateManager(std::stop_token st)
+{
+	m_syncPoint.arrive_and_wait();
+
+	while (!st.stop_requested())
+	{
+		auto opt = m_spMessageQueue->Pop();
+		if (opt.has_value())
+		{
+			std::unique_ptr<MessageData, std::default_delete<MessageData>> ptr = std::move(*opt);
+			ProcessMessageData(std::move(ptr));
+		}
+	}
+}
+
+//-------------------------------------------
+/// <summary>
+/// Get created time
+/// </summary>
+/// <returns></returns>
+//-------------------------------------------
+std::string ExecutiveTemplate::GetCreatedTime()
+{
+	return m_strTimeCreated;
+}
+
+//-------------------------------------------
+/// <summary>
+/// Process message data
+/// </summary>
+/// <param name="data"></param>
+//-------------------------------------------
+void ExecutiveTemplate::ProcessMessageData(std::unique_ptr<MessageData> data)
+{
+
+}
+
+//-------------------------------------------
+/// <summary>
+/// Start error handler manager
+/// </summary>
+//-------------------------------------------
+void ExecutiveTemplate::Start()
+{
+	m_spLogger->info(std::format("{} was started at {} | ExecId {}", m_strExecType, TimeHelper::GetCurrentTimestamp(), m_u32ExecId));
+
+	this->m_jtExecutiveTemplateThread = std::jthread([&](std::stop_token st) { ExecutiveTemplateManager(st); });
+
+	m_syncPoint.arrive_and_wait();
+	ExecutiveRegistry::ExecsRunning.AddValue(m_u32ExecId, m_strExecType);
+}
+
+//-------------------------------------------
+/// <summary>
+/// Stop error handler manager
+/// </summary>
+//-------------------------------------------
+void ExecutiveTemplate::Stop()
+{
+	if (this->m_jtExecutiveTemplateThread.joinable())
+	{
+		m_spLogger->info(std::format("{} triggered stop at {} | ExecId {}", m_strExecType, TimeHelper::GetCurrentTimestamp(), m_u32ExecId));
+		this->m_jtExecutiveTemplateThread.request_stop();
+		this->m_spMessageQueue->Shutdown();
+		this->m_jtExecutiveTemplateThread.join();
+		m_spLogger->info(std::format("{} was stopped at {} | ExecId {}", m_strExecType, TimeHelper::GetCurrentTimestamp(), m_u32ExecId));
+		ExecutiveRegistry::ExecsRunning.EraseValue(m_u32ExecId, m_strExecType);
+	}
+}
