@@ -78,3 +78,8 @@ Sample configurations contains a valid example (if CodeUnderTestV2 projects are 
 * [configProfile.recon.infinite.mixedthreads.sample.json](samples/configProfile.recon.infinite.mixedthreads.sample.json)
   * Disassembles and snapshots registers for first, second, and third thread that were spawned.
   * Clears debug flag from PEB and stores PEB in a table.
+* [configProfile.recon.multiple.sample.json](samples/configProfile.recon.multiple.sample.json)
+  * Disassembles and snapshots registers for multiple executables at once.
+  * Clears debug flag from PEB and stores PEB in a table.
+
+
