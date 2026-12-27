@@ -30,7 +30,9 @@ Build
   * cmake --preset windows-release 
   * cmake --build --preset windows-release
 
-*Note: Everything should be under the DebzFuzzCut\out\build directory*
+*Note:*
+* *Everything should be under the DebzFuzzCut\out\build directory*
+* *Dependencies will be pulled and built, defined here DebzFuzzCut\CMakeLists.txt*
 
 Configuration
 ========
