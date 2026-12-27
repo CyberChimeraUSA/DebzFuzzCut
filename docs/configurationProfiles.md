@@ -2,9 +2,6 @@
 
 A run file describes which programs to launch and what to do with them.
 
-## `sample`
-Sample configurations contains a valid example (if CodeUnderTestV2 projects are built) that can be used as a starting point or supplied directly.
-
 ## Structure
 
 ```
@@ -58,3 +55,15 @@ Sample configurations contains a valid example (if CodeUnderTestV2 projects are 
 | `clearDbgFlag` | bool | `false` | Clear the debugger-present flag in the target at launch (Windows-Only so far). |
 | `startParamaters` | string | "" | Numeric for flags passed in CreateProcess (Windows-Only so far).|
 | `storePeb` | bool | `false` | Store a copy of the process environment block (Windows-Only). |
+
+
+## `sample`
+Sample configurations contains a valid example (if CodeUnderTestV2 projects are built) that can be used as a starting point or supplied directly.
+
+* [configProfile.recon.infinite.sample.json](samples/configProfile.recon.infinite.sample.json)
+  * Disassembles and snapshots registers all threads from entry until process is killed.
+  * Clears debug flag from PEB and stores PEB in a table.
+* [configProfile.recon.functionstart.sample.json](samples/configProfile.recon.functionstart.sample.json)
+  * Disassembles and snapshots registers all threads from the function symbol until process is killed.
+  * Clears debug flag from PEB and stores PEB in a table.
+
