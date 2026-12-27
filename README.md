@@ -15,6 +15,7 @@ Table of Contents
 
 Overview
 ========
+Reverse engineering, runtime analysis, and fuzzing application (future feature) that is currently supported on Windows. The output is currently written to a SQLite database ([Results](#results)). The intention of the SQLite database is to store results of one to several runs and copy them elsewhere. The initial release supports disassembly and register snapshotting. More advanced features are in the works and will be added in future releases ([Roadmap](#roadmap)).
 
 
 Build
@@ -29,7 +30,7 @@ Build
   * cmake --preset windows-release 
   * cmake --build --preset windows-release
 
-Note: Everything should be under the DebzFuzzCut\out\build directory
+*Note: Everything should be under the DebzFuzzCut\out\build directory*
 
 Configuration
 ========
@@ -37,6 +38,8 @@ Reference [Configuration](docs/configuration.md) to setup applications configura
 
 Running
 ========
+*Note: runId in configSystem.json needs to be unique each run*
+
 * Windows-CLI: .\DebzFuzzCut.exe `Type` `Path-To-Profile config` `Path-To-System config`
    * Example: .\DebzFuzzCut.exe CLI configWindows.json configSystem.json
  
