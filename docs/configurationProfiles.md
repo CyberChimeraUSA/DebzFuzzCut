@@ -66,4 +66,15 @@ Sample configurations contains a valid example (if CodeUnderTestV2 projects are 
 * [configProfile.recon.functionstart.sample.json](samples/configProfile.recon.functionstart.sample.json)
   * Disassembles and snapshots registers all threads from the function symbol until process is killed.
   * Clears debug flag from PEB and stores PEB in a table.
-
+* [configProfile.recon.functionstart.finitetime.sample.json](samples/configProfile.recon.functionstart.finitetime.sample.json)
+  * Disassembles and snapshots registers all threads from the function symbol for 60 seconds.
+  * Clears debug flag from PEB and stores PEB in a table.
+* [configProfile.recon.functionstart.finitesteps.sample.json](samples/configProfile.recon.functionstart.finitesteps.sample.json)
+  * Disassembles and snapshots registers all threads from the function symbol for 10 steps/traps only.
+  * Clears debug flag from PEB and stores PEB in a table.
+* [configProfile.recon.infinite.singlethread.sample.json](samples/configProfile.recon.infinite.singlethread.sample.json)
+  * Disassembles and snapshots registers for second thread that was spawned.
+  * Clears debug flag from PEB and stores PEB in a table.
+* [configProfile.recon.infinite.mixedthreads.sample.json](samples/configProfile.recon.infinite.mixedthreads.sample.json)
+  * Disassembles and snapshots registers for first, second, and third thread that were spawned.
+  * Clears debug flag from PEB and stores PEB in a table.
