@@ -1,5 +1,5 @@
 # DebzFuzzCut
-Reverse engineering, runtime analysis, and fuzzing application
+Reverse engineering, runtime analysis, and fuzzing application.
 
 Table of Contents
 =================
