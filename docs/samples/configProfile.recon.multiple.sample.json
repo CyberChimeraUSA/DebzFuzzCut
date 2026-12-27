@@ -1,0 +1,61 @@
+{
+  "executives": [
+    {
+      "executive": {
+        "executableCliArgs": "--keep_alive=true --test=WindowsTest_Assembly_Helloworld_MixedArgs",
+        "executablePath": "..\\..\\..\\..\\..\\Projects\\CodeUnderTestV2\\out\\build\\windows-debug\\Source\\TestCode.exe",
+        "executiveName": "ThreadMappingNiceName",
+        "managers": [
+          {
+            "profile": {
+              "threadValues": {
+                "startLocation": "INIT",
+                "stepsToTake": "-1",
+                "threadsToProcess": "-1",
+                "takeRegSnapshot": "true"
+              },
+              "timespan": -1,
+              "type": "RECON_MAP_THREADS"
+            }
+          }
+        ],
+        "startOptions": {
+          "clearDbgFlag": true,
+          "startParamaters": "19",
+          "xstartParamaters": "DEBUG",
+          "storePeb": true
+        }
+      }
+    },
+    {
+      "executive": {
+        "executableCliArgs": "--keep_alive=true --test=WindowsTest_Assembly_Helloworld_MixedArgs",
+        "executablePath": "..\\..\\..\\..\\..\\Projects\\CodeUnderTestV2\\out\\build\\windows-debug\\Source\\TestCode.exe",
+        "executiveName": "ThreadMappingNiceName",
+        "managers": [
+          {
+            "profile": {
+              "threadValues": {
+                "startLocation": "DummyFunctionMixedArgsVoidRet",
+                "stepsToTake": "10",
+                "threadsToProcess": "-1",
+                "takeRegSnapshot": "true"
+              },
+              "timespan": -1,
+              "type": "RECON_MAP_THREADS"
+            }
+          }
+        ],
+        "startOptions": {
+          "clearDbgFlag": true,
+          "startParamaters": "19",
+          "xstartParamaters": "DEBUG",
+          "storePeb": true
+        }
+      }
+    }
+  ],
+  "operations": {
+    "type": "RECON"
+  }
+}
