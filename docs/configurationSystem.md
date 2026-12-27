@@ -2,11 +2,6 @@
 
 The engine reads system configuration at startup. The file path is the CLI 3rd argument. Filename can be 'anything', but file contents need to be valid Json. 
 
-## `sample`
-Sample configuration contains a valid example that can be used as a starting point or supplied directly.
-
-[configSystem.sample.json](samples/configSystem.sample.json)
-
 ## `database`
 
 | Key | Type | Default | Description |
@@ -27,3 +22,8 @@ Sample configuration contains a valid example that can be used as a starting poi
 | `logs.maxFileSizeMB` | integer | `5` | Size in MB at which a log file rotates. |
 
 Total log disk usage is bounded by roughly `maxFiles × maxFileSizeMB`.
+
+## `sample`
+Sample configuration contains a valid example that can be used as a starting point or supplied directly.
+
+[configSystem.sample.json](samples/configSystem.sample.json)
