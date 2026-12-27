@@ -9,6 +9,7 @@ Table of Contents
  - [Configuration](#configuration)
  - [Running](#running)
  - [Results](#results)
+ - [Tests](#tests)
  - [Documentation](#documentation)
  - [Roadmap](#roadmap)
 
@@ -28,6 +29,8 @@ Build
   * cmake --preset windows-release 
   * cmake --build --preset windows-release
 
+Note: Everything should be under the DebzFuzzCut\out\build directory
+
 Configuration
 ========
 Reference [Configuration](docs/configuration.md) to setup applications configuration. Samples provided. 
@@ -41,10 +44,15 @@ Running
 ![LaunchSettings](./docs/images/launch.vs.json.png)
 
 
-
 Results
 ========
 Reference [Database](docs/database.md) to interpret results. 
+
+Tests
+========
+* Build DebzFuzzCut\Projects\CodeUnderTestV2 project first. This generates test executables used by integration tests.
+* Build Tests (if not built already) 
+* Run Tests (run under visual studio or DebzFuzzCut\out\build\{pre-set}\Tests directory)
 
 Documentation
 ========
