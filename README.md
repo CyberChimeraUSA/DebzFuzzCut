@@ -17,6 +17,15 @@ Overview
 
 Build
 ========
+* Windows Visual Studio
+  * Open root directory, presets should import
+  * Build 'normally' 
+* Windows-Debug (CLI) 
+  * cmake --preset windows-debug 
+  * cmake --build --preset windows-debug 
+* Windows-Release (CLI) 
+  * cmake --preset windows-release 
+  * cmake --build --preset windows-release
 
 Configuration
 ========
