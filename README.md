@@ -34,8 +34,8 @@ Reference [Configuration](docs/configuration.md) to setup applications configura
 
 Running
 ========
-* Windows-CLI: .\DebsFuzzCut.exe `Type` `Path-To-Profile config` `Path-To-System config`
-   * Example: .\DebsFuzzCut.exe CLI configWindows.json configSystem.json
+* Windows-CLI: .\DebzFuzzCut.exe `Type` `Path-To-Profile config` `Path-To-System config`
+   * Example: .\DebzFuzzCut.exe CLI configWindows.json configSystem.json
  
 * Windows Visual Studio: Add configuration to `launch.vs.json` in root directory 
 ![LaunchSettings](./docs/images/launch.vs.json.png)

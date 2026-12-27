@@ -1,5 +1,5 @@
 ﻿cmake_minimum_required(VERSION 3.16)
-project(DebsFuzzCut VERSION 1.0)
+project(DebzFuzzCut VERSION 1.0)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -97,5 +97,5 @@ set(COMMON_INCLUDE_DIR  ${CMAKE_SOURCE_DIR}/Headers)
 # Subdirectories (DebsCore is defined inside Source/)
 # ---------------------------------------------------
 add_subdirectory(Source)                  # builds DebsCore library
-add_subdirectory(Projects/DebsFuzzCut)    # builds the executable
+add_subdirectory(Projects/DebzFuzzCut)    # builds the executable
 add_subdirectory(Tests)                   # builds test executables
