@@ -8,6 +8,7 @@ Table of Contents
  - [Build](#build)
  - [Configuration](#configuration)
  - [Running](#running)
+ - [Results](#results)
  - [Documentation](#documentation)
  - [Roadmap](#roadmap)
 
@@ -33,6 +34,10 @@ Reference [Configuration](docs/configuration.md) to setup applications configura
 
 Running
 ========
+
+Results
+========
+Reference [Database](docs/database.md) to interpret results. 
 
 Documentation
 ========
