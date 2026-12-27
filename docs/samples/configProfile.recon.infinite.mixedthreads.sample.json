@@ -11,7 +11,7 @@
               "threadValues": {
                 "startLocation": "INIT",
                 "stepsToTake": "-1",
-                "threadsToProcess": "2",
+                "threadsToProcess": "1,2,3",
                 "takeRegSnapshot": "true"
               },
               "timespan": -1,
