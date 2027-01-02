@@ -614,8 +614,40 @@ void ReconWindowsEngine::ProcessBreakpointException(DEBUG_EVENT& event, WindowsE
 				regs = TransformRegisters(context);
 			}
 
+			{
+				if (profile.bTraceFunction)
+				{
+					if (context.Rsp != 0)
+					{
+						std::vector<uint8_t> data;
+
+						//Throw if no process handle
+						auto pHandle = m_dsProcIdtoProcHandle.GetValue(event.dwProcessId);
+						if (!pHandle)
+							throw std::runtime_error("ReadCurrentInstruction failed to get process handle");
+
+						if (auto locked = m_wpIOperatingSystem.lock())
+						{
+							SIZE_T bytesRead;
+							uint8_t opcodeMemBuffer[32];
+
+							auto wasRead = locked->ReadProcessMemoryWrapper(pHandle.value(), reinterpret_cast<void*>(context.Rsp), opcodeMemBuffer, 8, &bytesRead);
+							if (!std::get<0>(wasRead))
+								throw std::runtime_error("ReadCurrentInstruction failed at ReadProcessMemoryWrapper, API failed");
+							if (32 != bytesRead)
+								throw std::runtime_error("ReadCurrentInstruction failed at ReadProcessMemoryWrapper, incorrect byte counts read");
+						}
+					}
+					//Read RSP
+					//Read 8 bytes
+
+				}
+			}
+
 			SendThreadDataToDisasmExec(event, std::get<1>(moduleInfo), profile, bytes, u64ExceptionAddr, regs);
 		}
+
+
 
 		//Check type of profile
 		if (ConstInitStartingPoint == profile.strStartLocation)

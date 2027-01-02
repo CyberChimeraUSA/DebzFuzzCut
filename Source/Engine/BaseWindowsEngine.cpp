@@ -435,6 +435,15 @@ void BaseWindowsEngine::CreateLocalProfile(std::string& path, std::string& args,
 	if (data.find("MutationsPerCycle") != data.end())
 		profile.u32MutationsPerCycle = std::stoul(data["MutationsPerCycle"]);
 
+	//Get TraceFunction
+	if (data.find("TraceFunction") != data.end())
+	{
+		if (data["TraceFunction"] == "true")
+			profile.bTraceFunction = true;
+		else
+			profile.bTraceFunction = false;
+	}
+
 	m_dsProcIdtoLocalProfile.AddValue(std::get<0>(ids), profile);
 }
 
@@ -1525,6 +1534,10 @@ void BaseWindowsEngine::SetStartingBreakpoint(
 			//Set BP at calculated address
 			SetBreakPoint(event.dwProcessId, reinterpret_cast<void*>(importedFunctionAddress));
 		}
+		else if (profile.bTraceFunction)
+		{
+			throw std::runtime_error("SetStartingBreakpoint failed, TraceFunction was set to 'true' but no symbol was found");
+		}
 	}
 }
 
@@ -1551,6 +1564,10 @@ bool BaseWindowsEngine::ShouldProcessThreadEvent(DEBUG_EVENT& event, WindowsEngi
 			profile.vecThreadsToProcess.end(),
 			ConstAllThreads) != profile.vecThreadsToProcess.end()
 		)
+	{
+		return true;
+	}
+	else if (profile.bTraceFunction)
 	{
 		return true;
 	}

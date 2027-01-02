@@ -55,6 +55,7 @@ public:
 	bool bStorePeb = false;
 	bool bClearDbgFlag = false;
 	bool bTrackOnlyMainThread = false;
+	bool bTraceFunction = false;
 
 	std::string strPath;
 	std::string strArgs;

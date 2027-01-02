@@ -1,6 +1,7 @@
 #include "../Headers/EntryPoint.h"
 #include "../Headers/Interfaces/IOperatingSystem.h"
 #include "../Headers/Managers/MapThreadsManager.h"
+#include "../Headers/Managers/MapFunctionsManager.h"
 #include "../Headers/Managers/FuzzThreadsManager.h"
 #include "../Headers/DataStore/ConfigRegistry.h"
 
@@ -164,7 +165,13 @@ void EntryPoint::DeployEngines()
 
 				upManagers.push_back(std::move(upMapThreadsManager));
 			}
+			if ("RECON_MAP_FUNCTIONS" == profile.m_strProfileType)
+			{
+				auto upMapFunctionsManager = std::make_unique<MapFunctionsManager>([this](std::string reason) { ShutdownCallback(std::move(reason)); }, settings);
+				upMapFunctionsManager->Start();
 
+				upManagers.push_back(std::move(upMapFunctionsManager));
+			}
 			else if ("ATTACK_FUZZ_REGISTERS" == profile.m_strProfileType)
 			{
 				auto upFuzzThreadsManager = std::make_unique<FuzzThreadsManager>([this](std::string reason) { ShutdownCallback(std::move(reason)); }, settings);
